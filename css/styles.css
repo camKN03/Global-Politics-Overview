@@ -1,0 +1,167 @@
+/* Coffee House theme. Loaded after tailwind.css so these classes win on overlap,
+   matching how the original single-file version cascaded. */
+
+:root {
+  --bg-grad: linear-gradient(165deg, #7d4f2e 0%, #9b6c41 42%, #b58d61 100%);
+  --header-bg: rgba(112, 69, 39, 0.88);
+  --card-caramel: #b48a5d;
+  --card-caramel-hover: #be9568;
+  --card-espresso: #2c231e;
+  --card-espresso-soft: #362b25;
+  --card-latte-teal: linear-gradient(155deg, #b59467 0%, #5d978a 100%);
+  --card-cream: #fffaf2;
+  --ink-cream: #fff9f0;
+  --ink-soft: #eedcc7;
+  --ink-muted: #d7bfa4;
+  --ink-dark: #382214;
+  --border-soft: rgba(255, 245, 232, 0.16);
+  --shadow-cafe: 0 14px 32px -10px rgba(42, 22, 9, 0.34);
+}
+
+html.dark {
+  --bg-grad: linear-gradient(165deg, #271b14 0%, #34241b 48%, #221711 100%);
+  --header-bg: rgba(34, 23, 17, 0.92);
+  --card-caramel: #3b2a20;
+  --card-caramel-hover: #463226;
+  --card-espresso: #1f1612;
+  --card-espresso-soft: #291e18;
+  --card-latte-teal: linear-gradient(155deg, #3c3429 0%, #2d4c46 100%);
+  --card-cream: #f6ead9;
+  --ink-cream: #f8efe3;
+  --ink-soft: #decbb6;
+  --ink-muted: #b39b83;
+  --ink-dark: #2a1a10;
+  --border-soft: rgba(246, 234, 217, 0.12);
+  --shadow-cafe: 0 16px 36px -10px rgba(0, 0, 0, 0.45);
+}
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-grad);
+  background-attachment: fixed;
+  color: var(--ink-cream);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Subtle organic coffee-ring stains in background */
+.coffee-rings {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.11;
+  overflow: hidden;
+}
+html.dark .coffee-rings {
+  opacity: 0.06;
+}
+
+.cafe-header {
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.cafe-card {
+  background: var(--card-caramel);
+  box-shadow: var(--shadow-cafe);
+  border: 1px solid var(--border-soft);
+}
+
+.cafe-espresso {
+  background: var(--card-espresso);
+  box-shadow: var(--shadow-cafe);
+  border: 1px solid rgba(255, 240, 220, 0.1);
+}
+
+.cafe-espresso-soft {
+  background: var(--card-espresso-soft);
+  border: 1px solid rgba(255, 240, 220, 0.09);
+}
+
+.cafe-teal-card {
+  background: var(--card-latte-teal);
+  box-shadow: var(--shadow-cafe);
+  border: 1px solid rgba(255, 245, 232, 0.18);
+}
+
+.btn-cream {
+  background: var(--card-cream);
+  color: var(--ink-dark);
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(45, 24, 10, 0.18);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.btn-cream:hover {
+  background: #f5e6d2;
+  transform: translateY(-1px);
+}
+
+.btn-ghost-cafe {
+  background: rgba(255, 248, 238, 0.12);
+  color: var(--ink-cream);
+  border: 1px solid rgba(255, 248, 238, 0.2);
+  transition: background 0.15s ease;
+}
+.btn-ghost-cafe:hover {
+  background: rgba(255, 248, 238, 0.22);
+}
+
+.cafe-select {
+  background: var(--card-espresso);
+  color: var(--ink-cream);
+  border: 1px solid rgba(255, 245, 232, 0.2);
+}
+
+.cafe-input {
+  background: var(--card-cream);
+  color: var(--ink-dark);
+  border: 1px solid rgba(90, 52, 24, 0.18);
+  box-shadow: 0 6px 18px rgba(45, 24, 10, 0.16);
+}
+.cafe-input::placeholder {
+  color: #8b6d55;
+}
+
+.page-cite {
+  display: inline-block;
+  font-size: 0.76em;
+  font-weight: 600;
+  padding: 0.08rem 0.48rem;
+  border-radius: 9999px;
+  background: rgba(226, 179, 118, 0.18);
+  color: #f3d2a2;
+  border: 1px solid rgba(226, 179, 118, 0.35);
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+.quote-text {
+  color: #f6dbb0;
+  font-style: italic;
+}
+
+.serif-display {
+  font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+  letter-spacing: -0.015em;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 242, 224, 0.28);
+  border-radius: 9999px;
+}
+
+.graph-container svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
