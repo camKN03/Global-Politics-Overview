@@ -1,0 +1,12 @@
+{
+  "name": "global-politics-study-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Coffee House study studio for the Global Politics in-class final exam",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/tailwind.input.css -o ./css/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}
